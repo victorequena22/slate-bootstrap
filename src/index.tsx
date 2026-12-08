@@ -1,12 +1,164 @@
 import { EditModal } from './Modal'
-import { AlingMenu, ListMenu, TabsMenu, TypeMenu } from './BlockProps'
-import { BlockElement, defaultBlock, getText, setText, Child, t, t1, t2, t3, BockType, Align, List, Tabs, characters, defaulHtml, defaultChild, getHTML, getTextFormat, } from './Data'
+import { AlingMenu, ListMenu, TabsMenu, TypeMenu, LinkMenu, ImageMenu, TableMenu, CellMenu } from './BlockProps'
+import {
+  BlockElement,
+  defaultBlock,
+  getText,
+  setText,
+  Child,
+  t,
+  t1,
+  t2,
+  t3,
+  BockType,
+  Align,
+  List,
+  Tabs,
+  characters,
+  defaulHtml,
+  defaultChild,
+  getHTML,
+  getTextFormat,
+  ImageElement,
+  LinkElement,
+  TableElement,
+  TableCellElement,
+  TableRowElement,
+  TableSectionElement,
+  NodeElement,
+} from './Data'
 import { Element } from './Element'
 import { Leaf } from './Mark'
-import { useMarkProp, ColorButton, BackButton, FontSize, FontsFamily, toggleMark, FontStyle, MarkMenu, MarkButton, } from './MarkProps'
+import {
+  useMarkProp,
+  ColorButton,
+  BackButton,
+  FontSize,
+  FontsFamily,
+  toggleMark,
+  FontStyle,
+  MarkMenu,
+  MarkButton,
+} from './MarkProps'
 import { hotKeysValue } from './HotKeys'
-import { VerElement, VerLeaf } from './Ver'
-import { Props, Texto, TextToHTML } from './Main'
-import { useBlockProps, getBlockProps, getMatch, getProp, getTabs, isBlockProps, setProps, setPropsOrRemove, setTabs } from './BlockUtils'
-export type { BlockElement, Props as slateProps }
-export { useMarkProp, useBlockProps, getBlockProps, getMatch, getProp, setProps, setPropsOrRemove, getTabs, isBlockProps, setTabs, MarkButton, BockType, Align, List, Tabs, characters, defaulHtml, defaultChild, getHTML, getTextFormat, Child, t, t1, t2, t3, VerElement, VerLeaf, defaultBlock, hotKeysValue, Texto, TextToHTML, getText, setText, Element, Leaf, AlingMenu, ListMenu, TabsMenu, TypeMenu, ColorButton, FontStyle, MarkMenu, BackButton, FontSize, FontsFamily, toggleMark, EditModal, }
+import { VerElement, VerLeaf, VerCell, VerNode, TextToHTML as TextToHTMLVer } from './Ver'
+import { Props, Texto, TextToHTML, tableBlocks } from './Main'
+import {
+  useBlockProps,
+  useIsBlockProps,
+  getBlockProps,
+  getMatch,
+  getProp,
+  getTabs,
+  isBlockProps,
+  setProps,
+  setPropsOrRemove,
+  setTabs,
+} from './BlockUtils'
+import { withInlines, insertLink, isLinkActive, unwrapLink, wrapLink, getLinkUrl } from './HyperLink'
+import {
+  withLists,
+  createOrChageList,
+  indentItem,
+  undentItem,
+  indentItemEnter,
+  undentItemBack,
+  liftNodes,
+} from './List'
+import { insertImage, isImageUrl } from './Media'
+import { useCellProps } from './CellProps'
+import { TableCursor, TableEditor, withTable } from 'slate-table'
+
+export type {
+  BlockElement,
+  Props as slateProps,
+  ImageElement,
+  LinkElement,
+  TableElement,
+  TableCellElement,
+  TableRowElement,
+  TableSectionElement,
+  NodeElement,
+}
+export {
+  // marks / block utils
+  useMarkProp,
+  useBlockProps,
+  useIsBlockProps,
+  getBlockProps,
+  getMatch,
+  getProp,
+  setProps,
+  setPropsOrRemove,
+  getTabs,
+  isBlockProps,
+  setTabs,
+  MarkButton,
+  BockType,
+  Align,
+  List,
+  Tabs,
+  characters,
+  defaulHtml,
+  defaultChild,
+  getHTML,
+  getTextFormat,
+  Child,
+  t,
+  t1,
+  t2,
+  t3,
+  VerElement,
+  VerLeaf,
+  VerCell,
+  VerNode,
+  defaultBlock,
+  hotKeysValue,
+  Texto,
+  TextToHTML,
+  TextToHTMLVer,
+  getText,
+  setText,
+  Element,
+  Leaf,
+  AlingMenu,
+  ListMenu,
+  TabsMenu,
+  TypeMenu,
+  LinkMenu,
+  ImageMenu,
+  TableMenu,
+  CellMenu,
+  ColorButton,
+  FontStyle,
+  MarkMenu,
+  BackButton,
+  FontSize,
+  FontsFamily,
+  toggleMark,
+  EditModal,
+  // links
+  withInlines,
+  insertLink,
+  isLinkActive,
+  unwrapLink,
+  wrapLink,
+  getLinkUrl,
+  // lists
+  withLists,
+  createOrChageList,
+  indentItem,
+  undentItem,
+  indentItemEnter,
+  undentItemBack,
+  liftNodes,
+  // media
+  insertImage,
+  isImageUrl,
+  // tables
+  tableBlocks,
+  withTable,
+  TableEditor,
+  TableCursor,
+  useCellProps,
+}

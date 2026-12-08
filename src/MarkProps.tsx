@@ -20,10 +20,10 @@ export const useMarkProp = (mark: string, def: string | number) => {
   const editor = useSlate()
   const marks: any = Editor.marks(editor)
   const is = marks !== null && marks[mark] !== undefined
-  const value = is ? marks[mark] : def;
+  const value = is ? marks[mark] : def
   const set = useCallback((value: any) => Editor.addMark(editor, mark, value), [editor, mark])
   const click = useCallback(() => Editor.addMark(editor, mark, is ? def : value), [editor, is, mark, def, value])
-  return [value, set, click];
+  return [value, set, click]
 }
 const getFontSize = (editor: any) => {
   if (isBlockProps(editor, 'type', 'heading-one')) return 26
@@ -77,26 +77,29 @@ export const BackButton = ({ left = 2, colores }: ColorProps) => {
   const is = marks !== null && marks.backgroundColor !== undefined
   const color = is ? marks.backgroundColor : '#00000000'
   const style = { width: 32, height: 24, margin: '0 0 0 0', padding: '.25rem .5rem .25rem .5rem' }
-  return <ButtonColor    colores={colores}
-    className={`ml-${left}`}
-    tip='RESALTAR TEXTO'
-    style={style}
-    color={color}
-    setData={(backgroundColor) => Editor.addMark(editor, 'backgroundColor', backgroundColor)}
-    click={() =>
-      is ? Editor.addMark(editor, 'backgroundColor', '#00000000') : Editor.addMark(editor, 'backgroundColor', color)
-    }
-  >
-    <i className='fas fa-paint-roller'></i>
-  </ButtonColor>
-
+  return (
+    <ButtonColor
+      colores={colores}
+      className={`ml-${left}`}
+      tip='RESALTAR TEXTO'
+      style={style}
+      color={color}
+      setData={(backgroundColor) => Editor.addMark(editor, 'backgroundColor', backgroundColor)}
+      click={() =>
+        is ? Editor.addMark(editor, 'backgroundColor', '#00000000') : Editor.addMark(editor, 'backgroundColor', color)
+      }
+    >
+      <i className='fas fa-paint-roller'></i>
+    </ButtonColor>
+  )
 }
 export const FontsFamily = () => {
   const editor = useSlate()
   const marks: any = Editor.marks(editor)
   const is = marks !== null && marks.fontFamily !== undefined
   const fontFamily = is ? marks.fontFamily : 'Arial'
-  const set = (e: React.ChangeEvent<HTMLSelectElement>) => Editor.addMark(editor, 'fontFamily', e.currentTarget.value)
+  const set = (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement | HTMLTextAreaElement>) =>
+    Editor.addMark(editor, 'fontFamily', e.currentTarget.value)
   return (
     <FormControl
       data-tip='ESTILO DE FUENTE'
@@ -132,13 +135,13 @@ export const FontSize = () => {
 export const FontStyle = ({ left = 2, width = '290px' }: IProps & { width?: string }) => {
   const s = { height: 24 }
   return (
-    <InputGroup className={`m-0 p-0 ml-${left}`} style={{ ...s, width }}>
-      <InputGroup.Prepend style={{ ...s, width: 'calc(100% - 60px)' }}>
+    <InputGroup className={`m-0 p-0 ms-${left}`} style={{ ...s, width }}>
+      <div style={{ ...s, width: 'calc(100% - 60px)' }}>
         <FontsFamily />
-      </InputGroup.Prepend>
-      <InputGroup.Append style={{ ...s, width: '60px' }}>
+      </div>
+      <div style={{ ...s, width: '60px' }}>
         <FontSize />
-      </InputGroup.Append>
+      </div>
     </InputGroup>
   )
 }

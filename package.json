@@ -1,6 +1,6 @@
 {
   "name": "@victorequena22/slate-bootstrap",
-  "version": "1.0.16",
+  "version": "2.0.0",
   "description": "",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
@@ -10,7 +10,15 @@
     "url": "git+https://github.com/victorequena22/slate-bootstrap.git"
   },
   "peerDependencies": {
-    "react": ">=16"
+    "@victorequena22/component-bootstrap": ">=2",
+    "react": ">=18",
+    "react-bootstrap": ">=2",
+    "react-dom": ">=18",
+    "slate": ">=0.100.0",
+    "slate-dom": ">=0.141.0",
+    "slate-history": ">=0.114.3",
+    "slate-react": ">=0.121.0",
+    "slate-table": ">=0.1.1"
   },
   "files": [
     "dist",
@@ -21,8 +29,9 @@
   "scripts": {
     "lint": "eslint \"{**/*,*}.{js,ts,jsx,tsx}\"",
     "prettier": "prettier --write \"{src,tests,example/src}/**/*.{js,ts,jsx,tsx}\"",
-    "test": "jest --config jestconfig.json",
-    "build": "yarn build:esm && yarn build:cjs",
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "yarn clean && yarn build:esm && yarn build:cjs",
     "build:esm": "tsc",
     "build:cjs": "tsc --module commonjs --outDir dist/cjs",
     "prepare": "npm run build",
@@ -32,19 +41,32 @@
   "author": "Victor Requena",
   "license": "ISC",
   "devDependencies": {
-    "@types/react": "^18.0.12",
-    "@types/react-bootstrap": "^0.32.25",
-    "@victorequena22/component-bootstrap": "^1.0.4",
-    "eslint": "^8.17.0",
-    "react": "^18.1.0",
-    "react-bootstrap": "^1.6.0",
-    "slate": "^0.72.0",
-    "slate-history": "^0.66.0",
-    "slate-react": "^0.72.1",
-    "typescript": "^4.7.3",
-    "@victorequena22/utiles": "^1.*"
+    "@types/is-hotkey": "0.1.10",
+    "@types/is-url": "1.2.32",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@victorequena22/component-bootstrap": "^2.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.3.1",
+    "slate": "^0.147.8",
+    "slate-dom": "^0.147.3",
+    "slate-history": "^0.144.0",
+    "slate-react": "^0.147.9",
+    "slate-table": "^0.1.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
   },
   "dependencies": {
-    "tslib": "^2.4.1"
+    "image-extensions": "^1.1.0",
+    "is-hotkey": "^0.2.1",
+    "is-url": "^1.2.4",
+    "tslib": "^2.9.1"
   }
 }
